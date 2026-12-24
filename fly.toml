@@ -4,20 +4,20 @@ kill_timeout = "10s"
 primary_region = "sjc"
 
 [build]
-dockerfile = "Dockerfile"
+dockerfile = "docker/embedded/Dockerfile"
 
 [http_service]
 auto_start_machines = true
 auto_stop_machines = true
 force_https = true
-internal_port = 8_080
+internal_port = 8080
 min_machines_running = 0
 
   [[http_service.checks]]
   grace_period = "10s"
   interval = "30s"
   method = "GET"
-  path = "/healthz"
+  path = "/api/v1/info/status"
   timeout = "5s"
 
   [http_service.concurrency]
@@ -25,7 +25,51 @@ min_machines_running = 0
   soft_limit = 25
   type = "requests"
 
-[[vm]]
+[vm]
 cpu_kind = "shared"
-cpus = 1
-memory = "256mb"
+cpus = 2
+memory = "1gb"
+
+[[mounts]]
+source = "stirling_pdf_config"
+destination = "/configs"
+
+[[mounts]]
+source = "stirling_pdf_logs"
+destination = "/logs"
+
+[[mounts]]
+source = "stirling_pdf_storage"
+destination = "/storage"
+
+[[mounts]]
+source = "stirling_pdf_custom"
+destination = "/customFiles"
+
+[[mounts]]
+source = "stirling_pdf_pipeline"
+destination = "/pipeline"
+
+[env]
+DISABLE_ADDITIONAL_FEATURES = "false"
+DOCKER_ENABLE_SECURITY = "true"
+SECURITY_ENABLELOGIN = "true"
+METRICS_ENABLED = "true"
+SYSTEM_GOOGLEVISIBILITY = "true"
+SHOW_SURVEY = "true"
+SYSTEM_DEFAULTLOCALE = "en-US"
+UI_APPNAME = "Stirling-PDF"
+UI_HOMEDESCRIPTION = "Stirling PDF on fly.io"
+UI_APPNAMENAVBAR = "Stirling-PDF"
+SYSTEM_MAXFILESIZE = "100"
+PUID = "1000"
+PGID = "1000"
+UMASK = "022"
+STIRLING_TEMPFILES_DIRECTORY = "/tmp/stirling-pdf"
+TMPDIR = "/tmp/stirling-pdf"
+TEMP = "/tmp/stirling-pdf"
+TMP = "/tmp/stirling-pdf"
+
+[deploy]
+  [deploy.rollback]
+    manual = true
