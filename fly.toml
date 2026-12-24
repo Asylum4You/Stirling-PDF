@@ -4,7 +4,7 @@ kill_timeout = "10s"
 primary_region = "sjc"
 
 [build]
-dockerfile = "docker/embedded/Dockerfile"
+dockerfile = "docker/embedded/Dockerfile.fat"
 
 [http_service]
 auto_start_machines = true
@@ -28,7 +28,7 @@ min_machines_running = 0
 [vm]
 cpu_kind = "shared"
 cpus = 2
-memory = "1gb"
+memory = "2gb"
 
 [[mounts]]
 source = "stirling_pdf_config"
@@ -58,9 +58,9 @@ METRICS_ENABLED = "true"
 SYSTEM_GOOGLEVISIBILITY = "true"
 SHOW_SURVEY = "true"
 SYSTEM_DEFAULTLOCALE = "en-US"
-UI_APPNAME = "Stirling-PDF"
-UI_HOMEDESCRIPTION = "Stirling PDF on fly.io"
-UI_APPNAMENAVBAR = "Stirling-PDF"
+UI_APPNAME = "CyberShield PDF"
+UI_HOMEDESCRIPTION = "Organize PDFs, recognize text in scans and convert Office documents."
+UI_APPNAMENAVBAR = "CyberShield PDF"
 SYSTEM_MAXFILESIZE = "100"
 PUID = "1000"
 PGID = "1000"
@@ -71,5 +71,6 @@ TEMP = "/tmp/stirling-pdf"
 TMP = "/tmp/stirling-pdf"
 
 [deploy]
+  count = 2
   [deploy.rollback]
     manual = true
