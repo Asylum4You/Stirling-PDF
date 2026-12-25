@@ -27,8 +27,8 @@ min_machines_running = 0
 
 [vm]
 cpu_kind = "shared"
-cpus = 4
-memory = "8gb"
+cpus = 2
+memory = "4gb"
 
 [[mounts]]
 source = "stirling_pdf_config"
