@@ -4,7 +4,7 @@ kill_timeout = "10s"
 primary_region = "sjc"
 
 [build]
-dockerfile = "docker/embedded/Dockerfile.fat"
+dockerfile = "Dockerfile"
 
 [http_service]
 auto_start_machines = true
@@ -27,33 +27,17 @@ min_machines_running = 0
 
 [vm]
 cpu_kind = "shared"
-cpus = 2
-memory = "2gb"
+cpus = 4
+memory = "8gb"
 
 [[mounts]]
 source = "stirling_pdf_config"
 destination = "/configs"
 
-[[mounts]]
-source = "stirling_pdf_logs"
-destination = "/logs"
-
-[[mounts]]
-source = "stirling_pdf_storage"
-destination = "/storage"
-
-[[mounts]]
-source = "stirling_pdf_custom"
-destination = "/customFiles"
-
-[[mounts]]
-source = "stirling_pdf_pipeline"
-destination = "/pipeline"
-
 [env]
 DISABLE_ADDITIONAL_FEATURES = "false"
-DOCKER_ENABLE_SECURITY = "true"
-SECURITY_ENABLELOGIN = "true"
+DOCKER_ENABLE_SECURITY = "false"
+SECURITY_ENABLELOGIN = "false"
 METRICS_ENABLED = "true"
 SYSTEM_GOOGLEVISIBILITY = "true"
 SHOW_SURVEY = "true"
